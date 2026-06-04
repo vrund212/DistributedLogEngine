@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DistributedLogEngine Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">C++17 Log Processing Engine</p>
+        <h1>DistributedLogEngine Console</h1>
+      </div>
+      <div class="status-cluster" aria-live="polite">
+        <span class="status-dot" id="engineDot"></span>
+        <span id="engineStatus">Checking engine...</span>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="controls" aria-label="Run controls">
+        <div class="field-group">
+          <label>Execution Mode</label>
+          <div class="mode-grid" id="modeGrid">
+            <button type="button" class="mode-button active" data-mode="single">Single</button>
+            <button type="button" class="mode-button" data-mode="threaded">Threaded</button>
+            <button type="button" class="mode-button" data-mode="buffered">Buffered</button>
+            <button type="button" class="mode-button" data-mode="benchmark">Benchmark</button>
+            <button type="button" class="mode-button" data-mode="coordinator">Coordinator</button>
+            <button type="button" class="mode-button" data-mode="split">Split</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="filePath">Input File</label>
+          <select id="filePreset" class="select-input">
+            <option value="tests/sample_validation.log">Validation log</option>
+            <option value="data/sample.log">Sample log</option>
+            <option value="data/large.log">Large generated log</option>
+          </select>
+          <input id="filePath" class="text-input" value="tests/sample_validation.log">
+        </div>
+
+        <div class="two-column">
+          <div class="field-group">
+            <label for="threads">Threads</label>
+            <input id="threads" class="number-input" type="number" min="1" value="4">
+          </div>
+          <div class="field-group">
+            <label for="batchSize">Batch Size</label>
+            <input id="batchSize" class="number-input" type="number" min="1" value="2000">
+          </div>
+        </div>
+
+        <div class="two-column">
+          <div class="field-group">
+            <label for="chunks">Chunks</label>
+            <input id="chunks" class="number-input" type="number" min="1" value="4">
+          </div>
+          <div class="field-group">
+            <label for="outputPath">Output</label>
+            <input id="outputPath" class="text-input" value="frontend_runs">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="filterLevel">Filters</label>
+          <select id="filterLevel" class="select-input">
+            <option value="">Any level</option>
+            <option value="INFO">INFO</option>
+            <option value="WARN">WARN</option>
+            <option value="ERROR">ERROR</option>
+            <option value="DEBUG">DEBUG</option>
+          </select>
+        </div>
+
+        <div class="two-column">
+          <div class="field-group">
+            <label for="filterAction">Action</label>
+            <input id="filterAction" class="text-input" placeholder="payment_failed">
+          </div>
+          <div class="field-group">
+            <label for="filterUser">User ID</label>
+            <input id="filterUser" class="number-input" type="number" min="1" placeholder="492">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="timeWindow">Time Window</label>
+          <select id="timeWindow" class="select-input">
+            <option value="minute">Minute</option>
+            <option value="hour">Hour</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary-button" id="runButton">Run Mode</button>
+          <button type="button" class="secondary-button" id="generateButton">Generate 100k Logs</button>
+        </div>
+      </aside>
+
+      <section class="results" aria-label="Run output">
+        <div class="summary-strip">
+          <div class="metric-tile">
+            <span>Total Lines</span>
+            <strong id="totalLines">-</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Valid</span>
+            <strong id="validLines">-</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Malformed</span>
+            <strong id="malformedLines">-</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Throughput</span>
+            <strong id="throughput">-</strong>
+          </div>
+          <div class="metric-tile">
+            <span>Batch Memory</span>
+            <strong id="batchMemory">-</strong>
+          </div>
+        </div>
+
+        <div class="level-grid">
+          <div class="level-cell info">
+            <span>INFO</span>
+            <strong id="infoCount">-</strong>
+          </div>
+          <div class="level-cell warn">
+            <span>WARN</span>
+            <strong id="warnCount">-</strong>
+          </div>
+          <div class="level-cell error">
+            <span>ERROR</span>
+            <strong id="errorCount">-</strong>
+          </div>
+          <div class="level-cell debug">
+            <span>DEBUG</span>
+            <strong id="debugCount">-</strong>
+          </div>
+        </div>
+
+        <div class="output-tabs">
+          <button type="button" class="tab-button active" data-tab="terminal">Terminal</button>
+          <button type="button" class="tab-button" data-tab="benchmark">Benchmark Doc</button>
+        </div>
+
+        <pre id="terminalOutput" class="output-pane" tabindex="0">Ready.</pre>
+        <pre id="benchmarkOutput" class="output-pane hidden" tabindex="0">Benchmark results will appear here.</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

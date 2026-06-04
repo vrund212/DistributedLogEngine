@@ -1,0 +1,11 @@
+2026-06-03 10:15:22 INFO user_id=101 action=login ip=10.0.0.1
+2026-06-03 10:15:23 INFO user_id=102 action=view_page ip=10.0.0.2
+2026-06-03 10:15:24 INFO user_id=103 action=logout ip=10.0.0.3
+2026-06-03 10:15:25 WARN user_id=104 action=slow_response ip=10.0.0.4
+2026-06-03 10:15:26 WARN user_id=105 action=api_call ip=10.0.0.5
+2026-06-03 10:15:27 ERROR user_id=106 action=payment_failed ip=10.0.0.6
+2026-06-03 10:15:28 ERROR user_id=107 action=api_call ip=10.0.0.7
+2026-06-03 10:15:29 ERROR user_id=108 action=payment_failed ip=10.0.0.8
+2026-06-03 10:15:30 DEBUG user_id=109 action=cache_hit ip=10.0.0.9
+2026-06-03 10:15:31 DEBUG user_id=110 action=cache_hit ip=10.0.0.10
+this line should be counted as malformed
